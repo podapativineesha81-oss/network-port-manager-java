@@ -1,0 +1,176 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class PortRecord {
+
+    int portNumber;
+    String serviceName;
+    String protocol;
+    String status;
+
+    PortRecord(int portNumber, String serviceName,
+               String protocol, String status) {
+
+        this.portNumber = portNumber;
+        this.serviceName = serviceName;
+        this.protocol = protocol;
+        this.status = status;
+    }
+
+    void display() {
+        System.out.println("------------------------------");
+        System.out.println("Port Number : " + portNumber);
+        System.out.println("Service     : " + serviceName);
+        System.out.println("Protocol    : " + protocol);
+        System.out.println("Status      : " + status);
+    }
+}
+
+public class NetworkPortManager {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<PortRecord> ports = new ArrayList<>();
+
+    static void addPort() {
+
+        System.out.print("Enter Port Number: ");
+        int port = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter Service Name: ");
+        String service = sc.nextLine();
+
+        System.out.print("Enter Protocol: ");
+        String protocol = sc.nextLine();
+
+        System.out.print("Enter Status (Open/Closed): ");
+        String status = sc.nextLine();
+
+        ports.add(new PortRecord(port, service, protocol, status));
+
+        System.out.println("Port Added Successfully.");
+    }
+
+    static void viewPorts() {
+
+        if (ports.isEmpty()) {
+            System.out.println("No Port Records Found.");
+            return;
+        }
+
+        for (PortRecord port : ports) {
+            port.display();
+        }
+    }
+
+    static void searchPort() {
+
+        System.out.print("Enter Port Number: ");
+        int number = sc.nextInt();
+
+        for (PortRecord port : ports) {
+
+            if (port.portNumber == number) {
+                port.display();
+                return;
+            }
+        }
+
+        System.out.println("Port Not Found.");
+    }
+
+    static void updatePort() {
+
+        System.out.print("Enter Port Number: ");
+        int number = sc.nextInt();
+        sc.nextLine();
+
+        for (PortRecord port : ports) {
+
+            if (port.portNumber == number) {
+
+                System.out.print("Enter New Service Name: ");
+                port.serviceName = sc.nextLine();
+
+                System.out.print("Enter New Protocol: ");
+                port.protocol = sc.nextLine();
+
+                System.out.print("Enter New Status: ");
+                port.status = sc.nextLine();
+
+                System.out.println("Port Updated Successfully.");
+                return;
+            }
+        }
+
+        System.out.println("Port Not Found.");
+    }
+
+    static void deletePort() {
+
+        System.out.print("Enter Port Number: ");
+        int number = sc.nextInt();
+
+        for (PortRecord port : ports) {
+
+            if (port.portNumber == number) {
+
+                ports.remove(port);
+                System.out.println("Port Deleted Successfully.");
+                return;
+            }
+        }
+
+        System.out.println("Port Not Found.");
+    }
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n====== Network Port Manager ======");
+            System.out.println("1. Add Port");
+            System.out.println("2. View Ports");
+            System.out.println("3. Search Port");
+            System.out.println("4. Update Port");
+            System.out.println("5. Delete Port");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addPort();
+                    break;
+
+                case 2:
+                    viewPorts();
+                    break;
+
+                case 3:
+                    searchPort();
+                    break;
+
+                case 4:
+                    updatePort();
+                    break;
+
+                case 5:
+                    deletePort();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice.");
+            }
+
+        } while (choice != 6);
+    }
+}
